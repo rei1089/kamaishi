@@ -1,13 +1,14 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Focus Timer</title>
+    <title>釜石取材ルーレット</title>
+    <meta name="theme-color" content="#0e6b7d" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Playfair+Display:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
@@ -15,91 +16,116 @@
   <body>
     <header class="site-header">
       <div class="brand">
-        <span class="brand-mark">FT</span>
+        <div class="brand-mark">釜石</div>
         <div>
-          <p class="brand-title">Focus Timer</p>
-          <p class="brand-subtitle">短い集中に、深い余白を。</p>
+          <p class="brand-title">釜石取材ルーレット</p>
+          <p class="brand-subtitle">ジャスティン記者の次の取材先を即決。</p>
         </div>
       </div>
-      <button class="ghost-button" type="button" id="toggle-sound">
-        サウンド: ON
-      </button>
+      <div class="header-stats">
+        <div class="stat">
+          <span class="stat-label">ランダム回数</span>
+          <span class="stat-value" id="roll-count">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">確定ミッション</span>
+          <span class="stat-value" id="lock-count">0</span>
+        </div>
+      </div>
     </header>
 
     <main>
       <section class="hero">
         <div class="hero-copy">
-          <h1>静かなリズムで、やることに戻る。</h1>
+          <div class="hero-badge">釜石フィールドワークゲーム</div>
+          <h1>
+            ジャスティン記者が次に釜石で取材することを
+            ランダムに生成するゲーム。
+          </h1>
           <p>
-            シンプルなカウントダウンで集中時間を整えるタイマー。
-            一日を区切って、次の一歩を軽やかに。
+            ボタンひとつでテーマ・場所・相手・切り口・おまけ条件が決定。
+            今日の取材ネタを楽しく決めて、即行動へ。
           </p>
-          <div class="preset-row" role="group" aria-label="プリセット">
-            <button class="chip" type="button" data-minutes="1">1分</button>
-            <button class="chip" type="button" data-minutes="5">5分</button>
-            <button class="chip" type="button" data-minutes="15">15分</button>
-            <button class="chip" type="button" data-minutes="25">25分</button>
-            <button class="chip" type="button" data-minutes="50">50分</button>
+          <div class="hero-actions">
+            <button class="primary-button" type="button" id="roll-button">
+              ランダム生成
+            </button>
+            <button class="secondary-button" type="button" id="lock-button">
+              ミッション確定
+            </button>
           </div>
+          <p class="status" id="status">準備完了。回してみよう！</p>
         </div>
 
-        <div class="timer-card" aria-live="polite">
-          <div class="timer-ring" role="img" aria-label="残り時間リング">
-            <svg viewBox="0 0 220 220">
-              <circle class="ring-base" cx="110" cy="110" r="96" />
-              <circle class="ring-progress" cx="110" cy="110" r="96" />
-            </svg>
-            <div class="time-display">
-              <span id="time-minutes">25</span>
-              <span class="time-separator">:</span>
-              <span id="time-seconds">00</span>
-            </div>
+        <div class="game-panel">
+          <div class="mission-card">
+            <p class="mission-label">次の取材ミッション</p>
+            <h2 id="mission-title">未生成</h2>
+            <p id="mission-summary">まだ内容が決まっていません。</p>
           </div>
 
-          <div class="time-controls">
-            <label class="time-input">
-              <span>分</span>
-              <input id="minutes-input" type="number" min="0" max="180" value="25" />
-            </label>
-            <label class="time-input">
-              <span>秒</span>
-              <input id="seconds-input" type="number" min="0" max="59" value="0" />
-            </label>
+          <div class="reel-grid">
+            <article class="reel" data-slot="theme">
+              <p class="reel-label">テーマ</p>
+              <p class="reel-value" id="slot-theme">---</p>
+            </article>
+            <article class="reel" data-slot="location">
+              <p class="reel-label">場所</p>
+              <p class="reel-value" id="slot-location">---</p>
+            </article>
+            <article class="reel" data-slot="interviewee">
+              <p class="reel-label">相手</p>
+              <p class="reel-value" id="slot-interviewee">---</p>
+            </article>
+            <article class="reel" data-slot="angle">
+              <p class="reel-label">切り口</p>
+              <p class="reel-value" id="slot-angle">---</p>
+            </article>
+            <article class="reel" data-slot="twist">
+              <p class="reel-label">おまけ条件</p>
+              <p class="reel-value" id="slot-twist">---</p>
+            </article>
           </div>
 
-          <div class="action-row">
-            <button class="primary-button" type="button" id="start-pause">
-              スタート
+          <div class="panel-actions">
+            <button class="ghost-button" type="button" id="copy-button">
+              ミッションをコピー
             </button>
-            <button class="secondary-button" type="button" id="reset">
-              リセット
+            <button class="ghost-button" type="button" id="reset-button">
+              やり直し
             </button>
           </div>
 
-          <p class="status" id="status">準備完了</p>
+          <div class="history">
+            <h3>最近のミッション</h3>
+            <ul id="history-list">
+              <li>まだ確定ミッションがありません。</li>
+            </ul>
+          </div>
         </div>
       </section>
 
-      <section class="detail-section">
-        <div>
-          <h2>使い方</h2>
+      <section class="rules">
+        <div class="rules-card">
+          <h2>遊び方</h2>
           <ol>
-            <li>分・秒を入力して開始。</li>
-            <li>プリセットで即設定。</li>
-            <li>一時停止から再開も可能。</li>
+            <li>「ランダム生成」で今日の取材ネタを作る。</li>
+            <li>気に入ったら「ミッション確定」で履歴に保存。</li>
+            <li>もう一度回したいときは「やり直し」。</li>
           </ol>
         </div>
-        <div class="insight">
-          <h3>集中のヒント</h3>
+        <div class="rules-card">
+          <h2>取材ヒント</h2>
           <p>
-            25分だけ集中する、と決めてみる。短い区切りが、長い集中の入口になります。
+            釜石の街並み・港・人を絡めると、物語が自然に立ち上がります。
+            決まった条件は「制約」ではなく「ストーリーの入口」として使いましょう。
           </p>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>Focus Timer · 自分のペースで。</p>
+      <p>Kamaisi Roulette · Justin Toi Reporter Game</p>
     </footer>
 
     <script src="script.js"></script>

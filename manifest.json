@@ -1,0 +1,15 @@
+{
+  "name": "Chami Pop Alarm",
+  "short_name": "Chami Alarm",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fff2f7",
+  "theme_color": "#ff5fa2",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
